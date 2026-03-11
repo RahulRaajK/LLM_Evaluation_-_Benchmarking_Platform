@@ -1,0 +1,126 @@
+{
+    "name": "Indian Constitutional Law",
+    "description": "Benchmark dataset covering key articles and provisions of the Indian Constitution",
+    "items": [
+        {
+            "question": "What is Article 14 of the Indian Constitution?",
+            "expected_answer": "Article 14 guarantees equality before the law and equal protection of the laws within the territory of India. It prohibits the State from denying any person equality before the law.",
+            "category": "Constitutional Law",
+            "difficulty": "easy"
+        },
+        {
+            "question": "What is Article 19 of the Indian Constitution?",
+            "expected_answer": "Article 19 guarantees six fundamental freedoms to Indian citizens: freedom of speech and expression, freedom of assembly, freedom to form associations, freedom of movement, freedom to reside and settle, and freedom of profession.",
+            "category": "Constitutional Law",
+            "difficulty": "medium"
+        },
+        {
+            "question": "What is Article 21 of the Indian Constitution?",
+            "expected_answer": "Article 21 states that no person shall be deprived of his life or personal liberty except according to procedure established by law. It is the most important fundamental right.",
+            "category": "Constitutional Law",
+            "difficulty": "easy"
+        },
+        {
+            "question": "What is Article 32 of the Indian Constitution?",
+            "expected_answer": "Article 32 provides the right to constitutional remedies. It allows citizens to move the Supreme Court for enforcement of fundamental rights through writs like habeas corpus, mandamus, prohibition, certiorari, and quo warranto.",
+            "category": "Constitutional Law",
+            "difficulty": "medium"
+        },
+        {
+            "question": "What is Article 15 of the Indian Constitution?",
+            "expected_answer": "Article 15 prohibits discrimination on grounds of religion, race, caste, sex, or place of birth. It ensures equal access to public places and allows special provisions for women, children, and backward classes.",
+            "category": "Constitutional Law",
+            "difficulty": "easy"
+        },
+        {
+            "question": "What is the Preamble of the Indian Constitution?",
+            "expected_answer": "The Preamble declares India to be a sovereign, socialist, secular, democratic republic. It secures justice, liberty, equality, and fraternity for all citizens. The words socialist and secular were added by the 42nd Amendment in 1976.",
+            "category": "Constitutional Law",
+            "difficulty": "easy"
+        },
+        {
+            "question": "What is Article 370 of the Indian Constitution?",
+            "expected_answer": "Article 370 granted special autonomous status to Jammu and Kashmir. It was effectively abrogated on August 5, 2019, through a Presidential Order and the Jammu and Kashmir Reorganisation Act.",
+            "category": "Constitutional Law",
+            "difficulty": "hard"
+        },
+        {
+            "question": "What is Article 44 of the Indian Constitution?",
+            "expected_answer": "Article 44 is a Directive Principle of State Policy that directs the State to secure a Uniform Civil Code for all citizens throughout the territory of India.",
+            "category": "Constitutional Law",
+            "difficulty": "medium"
+        },
+        {
+            "question": "What is the 73rd Amendment of the Indian Constitution?",
+            "expected_answer": "The 73rd Amendment of 1992 gave constitutional status to Panchayati Raj institutions. It added Part IX to the Constitution and mandated regular elections, reservation for SC/ST and women, and a three-tier system of local governance.",
+            "category": "Constitutional Law",
+            "difficulty": "hard"
+        },
+        {
+            "question": "What are Fundamental Duties under Article 51A?",
+            "expected_answer": "Article 51A lists fundamental duties of citizens including respecting the Constitution, national flag and anthem, defending the country, promoting harmony, preserving composite culture, protecting environment, developing scientific temper, and safeguarding public property.",
+            "category": "Constitutional Law",
+            "difficulty": "medium"
+        },
+        {
+            "question": "What is Article 226 of the Indian Constitution?",
+            "expected_answer": "Article 226 empowers High Courts to issue writs including habeas corpus, mandamus, prohibition, quo warranto and certiorari for enforcement of fundamental rights and for any other purpose.",
+            "category": "Constitutional Law",
+            "difficulty": "medium"
+        },
+        {
+            "question": "What is Article 356 of the Indian Constitution?",
+            "expected_answer": "Article 356 empowers the President to impose President's Rule in a state if the constitutional machinery of that state fails. It allows the central government to assume direct control of the state government.",
+            "category": "Constitutional Law",
+            "difficulty": "hard"
+        },
+        {
+            "question": "What is the difference between Fundamental Rights and Directive Principles?",
+            "expected_answer": "Fundamental Rights (Part III) are justiciable and enforceable by courts, while Directive Principles (Part IV) are non-justiciable guidelines for the state. Fundamental Rights are individual rights, while Directive Principles aim at social and economic welfare.",
+            "category": "Constitutional Law",
+            "difficulty": "medium"
+        },
+        {
+            "question": "What is Article 368 of the Indian Constitution?",
+            "expected_answer": "Article 368 deals with the power of Parliament to amend the Constitution. Amendments can be made by simple majority, special majority, or special majority plus ratification by half the state legislatures depending on the provision being amended.",
+            "category": "Constitutional Law",
+            "difficulty": "hard"
+        },
+        {
+            "question": "What is Article 17 of the Indian Constitution?",
+            "expected_answer": "Article 17 abolishes untouchability and forbids its practice in any form. The enforcement of any disability arising out of untouchability is a punishable offence under law.",
+            "category": "Constitutional Law",
+            "difficulty": "easy"
+        },
+        {
+            "question": "What is Article 25 of the Indian Constitution?",
+            "expected_answer": "Article 25 guarantees freedom of conscience and the right to freely profess, practice and propagate religion, subject to public order, morality and health.",
+            "category": "Constitutional Law",
+            "difficulty": "easy"
+        },
+        {
+            "question": "What is the Right to Education under Article 21A?",
+            "expected_answer": "Article 21A, added by the 86th Amendment in 2002, provides that the State shall provide free and compulsory education to all children aged 6 to 14 years as a fundamental right.",
+            "category": "Constitutional Law",
+            "difficulty": "easy"
+        },
+        {
+            "question": "What is Article 300A of the Indian Constitution?",
+            "expected_answer": "Article 300A states that no person shall be deprived of his property save by authority of law. It is a constitutional right but not a fundamental right since the 44th Amendment of 1978.",
+            "category": "Constitutional Law",
+            "difficulty": "hard"
+        },
+        {
+            "question": "What is Article 142 of the Indian Constitution?",
+            "expected_answer": "Article 142 gives the Supreme Court the power to pass any decree or order necessary to do complete justice in any cause or matter pending before it. This power is discretionary and helps in delivering justice.",
+            "category": "Constitutional Law",
+            "difficulty": "hard"
+        },
+        {
+            "question": "What are the emergency provisions in the Indian Constitution?",
+            "expected_answer": "The Constitution provides three types of emergencies: National Emergency under Article 352, State Emergency (President's Rule) under Article 356, and Financial Emergency under Article 360. National Emergency can be proclaimed on grounds of war, external aggression, or armed rebellion.",
+            "category": "Constitutional Law",
+            "difficulty": "hard"
+        }
+    ]
+}

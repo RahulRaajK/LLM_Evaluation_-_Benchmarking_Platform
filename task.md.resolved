@@ -1,0 +1,36 @@
+# AI LLM Evaluation & Benchmarking Platform
+
+## Phase 1: Planning
+- [/] Design architecture and write implementation plan
+- [ ] Get user approval on plan
+
+## Phase 2: Backend Setup
+- [ ] Initialize Python FastAPI project structure
+- [ ] Create MySQL database schema and connection layer
+- [ ] Implement Ollama model runner (list models, run inference)
+- [ ] Build evaluation engine (cosine similarity, hallucination detection, keyword overlap, scoring)
+- [ ] Create FastAPI API endpoints (run_prompt, run_benchmark, results, add_dataset, models)
+- [ ] Implement benchmark dataset manager
+- [ ] Implement automated batch test runner
+
+## Phase 3: Frontend Setup
+- [ ] Initialize React + Vite project with TailwindCSS
+- [ ] Build layout and navigation (sidebar, header)
+- [ ] Build Prompt Testing page
+- [ ] Build Model Benchmarking page
+- [ ] Build Hallucination Detection page
+- [ ] Build Benchmark Datasets page
+- [ ] Build Results Dashboard with charts (Recharts)
+- [ ] Build Model Leaderboard page
+
+## Phase 4: Integration & Polish
+- [ ] Connect frontend to backend API
+- [ ] End-to-end flow testing
+- [ ] Create README.md and setup guide
+- [ ] Create architecture diagram
+
+## Phase 5: Verification
+- [ ] Verify backend starts and endpoints work
+- [ ] Verify frontend builds and renders
+- [ ] Verify Ollama integration
+- [ ] Browser-based walkthrough

@@ -1,0 +1,200 @@
+# AI LLM Evaluation & Benchmarking Platform
+
+A full-stack application to test, evaluate, and benchmark LLMs using Ollama (local + cloud models), sentence-transformers, MySQL, FastAPI, and React.
+
+## User Review Required
+
+> [!IMPORTANT]
+> **MySQL Credentials**: The plan uses `root` / `12345` on `localhost:3306` (matching your previous projects). Please confirm or provide different credentials.
+
+> [!IMPORTANT]
+> **Ollama**: The system assumes Ollama is installed and running on `http://localhost:11434`. Models are fetched dynamically via the API — no hardcoding.
+
+> [!NOTE]
+> **TailwindCSS**: Per your request, the frontend will use TailwindCSS (v3) instead of vanilla CSS.
+
+---
+
+## Proposed Changes
+
+### Backend — Python FastAPI
+
+The backend is structured as a FastAPI application with modular layers for database access, model inference, and evaluation logic.
+
+#### [NEW] [requirements.txt](file:///c:/Users/ROG/Downloads/AI_LLM_Evaluation_%26_Benchmarking%20System/backend/requirements.txt)
+Dependencies: `fastapi`, `uvicorn`, `sqlalchemy`, `pymysql`, `httpx`, `sentence-transformers`, `numpy`, `scikit-learn`, `python-dotenv`
+
+#### [NEW] [.env](file:///c:/Users/ROG/Downloads/AI_LLM_Evaluation_%26_Benchmarking%20System/backend/.env)
+Environment config: `DATABASE_URL`, `OLLAMA_BASE_URL`
+
+#### [NEW] [main.py](file:///c:/Users/ROG/Downloads/AI_LLM_Evaluation_%26_Benchmarking%20System/backend/main.py)
+FastAPI app entry point with CORS middleware and router registration.
+
+---
+
+#### Database Layer
+
+#### [NEW] [database/connection.py](file:///c:/Users/ROG/Downloads/AI_LLM_Evaluation_%26_Benchmarking%20System/backend/database/connection.py)
+SQLAlchemy engine, session maker, and `Base` declarative base. Reads `DATABASE_URL` from `.env`.
+
+#### [NEW] [database/models.py](file:///c:/Users/ROG/Downloads/AI_LLM_Evaluation_%26_Benchmarking%20System/backend/database/models.py)
+ORM models for all 6 tables:
+
+| Table | Key Columns |
+|---|---|
+| `models` | `model_id`, `model_name`, `model_type` (local/cloud), `parameters` |
+| `prompts` | `prompt_id`, `prompt_text`, `category`, `expected_answer` |
+| `responses` | `response_id`, `model_id`, `prompt_id`, `response_text`, `response_time_ms`, `timestamp` |
+| `evaluations` | `evaluation_id`, `response_id`, `accuracy_score`, `similarity_score`, `hallucination_score`, `completeness_score`, `relevance_score`, `final_score` |
+| `datasets` | `dataset_id`, `name`, `description`, `created_at` |
+| `dataset_items` | `item_id`, `dataset_id`, `question`, `expected_answer`, `category`, `difficulty` |
+
+#### [NEW] [database/init_db.py](file:///c:/Users/ROG/Downloads/AI_LLM_Evaluation_%26_Benchmarking%20System/backend/database/init_db.py)
+Script to create/reset the `llm_benchmark` database and all tables.
+
+---
+
+#### API Layer
+
+#### [NEW] [api/routes_models.py](file:///c:/Users/ROG/Downloads/AI_LLM_Evaluation_%26_Benchmarking%20System/backend/api/routes_models.py)
+- `GET /api/models/available` — Fetches models from Ollama (`GET /api/tags`) + cloud models
+- `GET /api/models` — Lists models stored in DB
+
+#### [NEW] [api/routes_prompts.py](file:///c:/Users/ROG/Downloads/AI_LLM_Evaluation_%26_Benchmarking%20System/backend/api/routes_prompts.py)
+- `POST /api/run_prompt` — Sends prompt to selected model(s), stores responses, runs evaluation
+- `GET /api/prompts` — Lists all tested prompts
+
+#### [NEW] [api/routes_benchmark.py](file:///c:/Users/ROG/Downloads/AI_LLM_Evaluation_%26_Benchmarking%20System/backend/api/routes_benchmark.py)
+- `POST /api/run_benchmark` — Batch run: sends all items from a dataset to N models, evaluates all
+- `GET /api/benchmark/status/{id}` — Check benchmark progress
+
+#### [NEW] [api/routes_results.py](file:///c:/Users/ROG/Downloads/AI_LLM_Evaluation_%26_Benchmarking%20System/backend/api/routes_results.py)
+- `GET /api/results` — All evaluation results with filtering (model, category, date range)
+- `GET /api/results/leaderboard` — Aggregated model rankings
+- `GET /api/results/compare` — Side-by-side model comparison
+
+#### [NEW] [api/routes_datasets.py](file:///c:/Users/ROG/Downloads/AI_LLM_Evaluation_%26_Benchmarking%20System/backend/api/routes_datasets.py)
+- `POST /api/datasets` — Create new dataset
+- `GET /api/datasets` — List datasets
+- `POST /api/datasets/{id}/items` — Add items to dataset
+- `GET /api/datasets/{id}` — Get dataset with items
+
+---
+
+#### AI / Evaluation Layer
+
+#### [NEW] [evaluation/model_runner.py](file:///c:/Users/ROG/Downloads/AI_LLM_Evaluation_%26_Benchmarking%20System/backend/evaluation/model_runner.py)
+Calls Ollama HTTP API (`POST /api/generate`) with the prompt and model name. Measures response time. Handles both local and cloud model names.
+
+#### [NEW] [evaluation/embeddings.py](file:///c:/Users/ROG/Downloads/AI_LLM_Evaluation_%26_Benchmarking%20System/backend/evaluation/embeddings.py)
+Uses `sentence-transformers` (`all-MiniLM-L6-v2`) to compute embeddings and cosine similarity between expected and actual responses.
+
+#### [NEW] [evaluation/hallucination.py](file:///c:/Users/ROG/Downloads/AI_LLM_Evaluation_%26_Benchmarking%20System/backend/evaluation/hallucination.py)
+Hallucination detection heuristics:
+- Confidence assertion detection (phrases like "certainly", "definitely")
+- Contradiction detection via semantic comparison
+- Factual grounding check (keyword overlap with expected answer)
+- Generates a 0–1 hallucination risk score
+
+#### [NEW] [evaluation/scoring.py](file:///c:/Users/ROG/Downloads/AI_LLM_Evaluation_%26_Benchmarking%20System/backend/evaluation/scoring.py)
+Computes all metrics and produces a final weighted score:
+- Accuracy (keyword overlap) — 25%
+- Semantic similarity (cosine) — 30%
+- Hallucination risk (inverted) — 20%
+- Completeness — 15%
+- Relevance — 10%
+
+---
+
+### Frontend — React + Vite + TailwindCSS
+
+#### [NEW] Project scaffold via `npx create-vite`
+React + JavaScript template with TailwindCSS v3.
+
+#### [NEW] [src/api/client.js](file:///c:/Users/ROG/Downloads/AI_LLM_Evaluation_%26_Benchmarking%20System/frontend/src/api/client.js)
+Axios-based API client pointing to `http://localhost:8000/api`.
+
+#### [NEW] [src/App.jsx](file:///c:/Users/ROG/Downloads/AI_LLM_Evaluation_%26_Benchmarking%20System/frontend/src/App.jsx)
+Main layout with sidebar navigation and page routing (React Router).
+
+#### [NEW] [src/components/Sidebar.jsx](file:///c:/Users/ROG/Downloads/AI_LLM_Evaluation_%26_Benchmarking%20System/frontend/src/components/Sidebar.jsx)
+Dark-themed sidebar with navigation links and branding.
+
+#### Pages:
+
+| Page | File | Features |
+|---|---|---|
+| Dashboard | `pages/Dashboard.jsx` | Summary cards, performance charts, recent activity |
+| Prompt Tester | `pages/PromptTester.jsx` | Input prompt, select models, view responses + scores |
+| Benchmark Runner | `pages/BenchmarkRunner.jsx` | Select dataset + models, run batch, progress bar |
+| Hallucination Detector | `pages/HallucinationDetector.jsx` | Enter prompt, see hallucination analysis |
+| Datasets | `pages/Datasets.jsx` | CRUD for benchmark datasets |
+| Results | `pages/Results.jsx` | Filterable table, charts, export |
+| Leaderboard | `pages/Leaderboard.jsx` | Ranked model comparison with radar chart |
+
+#### Chart Components:
+- `charts/PerformanceChart.jsx` — Bar chart of model scores (Recharts)
+- `charts/RadarChart.jsx` — Multi-metric radar comparison
+- `charts/AccuracyTrend.jsx` — Line chart over time
+- `charts/HallucinationChart.jsx` — Donut/gauge for hallucination rate
+
+---
+
+### Sample Data
+
+#### [NEW] [datasets/constitutional_law.json](file:///c:/Users/ROG/Downloads/AI_LLM_Evaluation_%26_Benchmarking%20System/datasets/constitutional_law.json)
+Pre-built benchmark dataset with 20 questions on Indian Constitutional law (Articles 14, 19, 21, etc.)
+
+#### [NEW] [datasets/general_knowledge.json](file:///c:/Users/ROG/Downloads/AI_LLM_Evaluation_%26_Benchmarking%20System/datasets/general_knowledge.json)
+General knowledge dataset with 20 questions.
+
+---
+
+### Project Root
+
+#### [NEW] [README.md](file:///c:/Users/ROG/Downloads/AI_LLM_Evaluation_%26_Benchmarking%20System/README.md)
+Setup instructions, architecture overview, screenshots placeholder.
+
+---
+
+## Verification Plan
+
+### Automated Tests
+
+1. **Backend startup test**:
+   ```bash
+   cd backend && python -m uvicorn main:app --host 0.0.0.0 --port 8000
+   ```
+   Verify server starts without errors.
+
+2. **Database initialization test**:
+   ```bash
+   cd backend && python -m database.init_db
+   ```
+   Verify the `llm_benchmark` database and all tables are created.
+
+3. **API endpoint smoke tests** (using `httpx` or `curl`):
+   ```bash
+   curl http://localhost:8000/api/models/available
+   curl -X POST http://localhost:8000/api/datasets -H "Content-Type: application/json" -d '{"name":"Test","description":"Test dataset"}'
+   ```
+
+4. **Frontend build test**:
+   ```bash
+   cd frontend && npm run build
+   ```
+   Verify zero build errors.
+
+### Browser Verification
+
+5. **Full UI walkthrough** using the browser tool:
+   - Navigate to `http://localhost:5173`
+   - Verify sidebar renders with all navigation links
+   - Navigate to each page and verify it loads
+   - Test the Prompt Tester flow (enter prompt → select model → run → view results)
+   - Test the Benchmark Runner flow (select dataset → select models → run batch)
+   - Verify Dashboard shows charts with data
+   - Verify Leaderboard renders model rankings
+
+### Manual Verification
+6. **User can verify** Ollama integration by running a prompt against any locally installed model and checking results appear in the dashboard.

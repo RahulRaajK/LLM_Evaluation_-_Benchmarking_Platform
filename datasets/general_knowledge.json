@@ -1,0 +1,126 @@
+{
+    "name": "General Knowledge",
+    "description": "General knowledge benchmark dataset covering science, history, geography, and technology",
+    "items": [
+        {
+            "question": "What is the speed of light?",
+            "expected_answer": "The speed of light in a vacuum is approximately 299,792,458 meters per second or about 3 x 10^8 m/s. It is denoted by the letter c and is a fundamental constant in physics.",
+            "category": "Science",
+            "difficulty": "easy"
+        },
+        {
+            "question": "Who invented the World Wide Web?",
+            "expected_answer": "Tim Berners-Lee invented the World Wide Web in 1989 while working at CERN. He proposed an information management system using hypertext and created the first web browser and web server.",
+            "category": "Technology",
+            "difficulty": "easy"
+        },
+        {
+            "question": "What is the theory of general relativity?",
+            "expected_answer": "General relativity is Einstein's theory of gravitation published in 1915. It describes gravity as the curvature of spacetime caused by mass and energy. Massive objects warp spacetime around them, and objects follow curved paths in this warped spacetime.",
+            "category": "Science",
+            "difficulty": "hard"
+        },
+        {
+            "question": "What is photosynthesis?",
+            "expected_answer": "Photosynthesis is the process by which plants, algae, and cyanobacteria convert light energy, water, and carbon dioxide into glucose and oxygen. The chemical equation is 6CO2 + 6H2O + light → C6H12O6 + 6O2.",
+            "category": "Science",
+            "difficulty": "easy"
+        },
+        {
+            "question": "What caused the fall of the Roman Empire?",
+            "expected_answer": "The fall of the Western Roman Empire in 476 AD was caused by multiple factors including barbarian invasions, economic decline, military overextension, political instability, corruption, and the division of the empire into eastern and western halves.",
+            "category": "History",
+            "difficulty": "hard"
+        },
+        {
+            "question": "What is the largest ocean on Earth?",
+            "expected_answer": "The Pacific Ocean is the largest ocean on Earth, covering approximately 165.25 million square kilometers, which is about one-third of the Earth's surface area.",
+            "category": "Geography",
+            "difficulty": "easy"
+        },
+        {
+            "question": "How does DNA replication work?",
+            "expected_answer": "DNA replication is a semiconservative process where the double helix unwinds and each strand serves as a template. DNA helicase unwinds the strands, primase creates RNA primers, and DNA polymerase synthesizes new complementary strands.",
+            "category": "Science",
+            "difficulty": "hard"
+        },
+        {
+            "question": "What is blockchain technology?",
+            "expected_answer": "Blockchain is a distributed ledger technology that records transactions across multiple computers in a chain of blocks. Each block contains a cryptographic hash of the previous block, a timestamp, and transaction data, making it tamper-resistant.",
+            "category": "Technology",
+            "difficulty": "medium"
+        },
+        {
+            "question": "What is the greenhouse effect?",
+            "expected_answer": "The greenhouse effect is the process by which greenhouse gases like carbon dioxide, methane, and water vapor trap heat in Earth's atmosphere. Solar radiation passes through the atmosphere, warms the surface, and the re-emitted infrared radiation is absorbed by greenhouse gases.",
+            "category": "Science",
+            "difficulty": "medium"
+        },
+        {
+            "question": "Who was Nikola Tesla?",
+            "expected_answer": "Nikola Tesla was a Serbian-American inventor and electrical engineer born in 1856. He developed the alternating current (AC) electrical system, the Tesla coil, and contributed to radio technology, X-rays, and wireless communication.",
+            "category": "History",
+            "difficulty": "medium"
+        },
+        {
+            "question": "What is machine learning?",
+            "expected_answer": "Machine learning is a subset of artificial intelligence where algorithms learn patterns from data without being explicitly programmed. The main types are supervised learning, unsupervised learning, and reinforcement learning.",
+            "category": "Technology",
+            "difficulty": "medium"
+        },
+        {
+            "question": "What is the Krebs cycle?",
+            "expected_answer": "The Krebs cycle (citric acid cycle) is a series of chemical reactions in cellular respiration that generates energy through oxidation of acetyl-CoA derived from carbohydrates, fats, and proteins into CO2 and chemical energy as ATP.",
+            "category": "Science",
+            "difficulty": "hard"
+        },
+        {
+            "question": "What is the capital of Australia?",
+            "expected_answer": "Canberra is the capital of Australia, not Sydney or Melbourne. It was selected as the capital in 1908 as a compromise between the two rival cities and is located in the Australian Capital Territory.",
+            "category": "Geography",
+            "difficulty": "easy"
+        },
+        {
+            "question": "How does the internet work?",
+            "expected_answer": "The internet works through a global network of interconnected computers using the TCP/IP protocol suite. Data is broken into packets, routed through various nodes and networks, and reassembled at the destination using IP addresses and DNS.",
+            "category": "Technology",
+            "difficulty": "medium"
+        },
+        {
+            "question": "What is quantum computing?",
+            "expected_answer": "Quantum computing uses quantum mechanics principles like superposition and entanglement to process information. Quantum bits (qubits) can exist in multiple states simultaneously, enabling parallel computation for certain problems much faster than classical computers.",
+            "category": "Technology",
+            "difficulty": "hard"
+        },
+        {
+            "question": "What is the Pythagorean theorem?",
+            "expected_answer": "The Pythagorean theorem states that in a right triangle, the square of the hypotenuse equals the sum of squares of the other two sides: a² + b² = c². It was attributed to the Greek mathematician Pythagoras.",
+            "category": "Science",
+            "difficulty": "easy"
+        },
+        {
+            "question": "What are tectonic plates?",
+            "expected_answer": "Tectonic plates are large slabs of Earth's lithosphere that float on the semi-fluid asthenosphere. Their movement causes earthquakes, volcanic eruptions, and mountain formation at plate boundaries through convergent, divergent, and transform interactions.",
+            "category": "Geography",
+            "difficulty": "medium"
+        },
+        {
+            "question": "What is the Turing test?",
+            "expected_answer": "The Turing test, proposed by Alan Turing in 1950, is a measure of machine intelligence. A human evaluator judges text conversations between a human and a machine. If the evaluator cannot reliably distinguish the machine from the human, the machine passes the test.",
+            "category": "Technology",
+            "difficulty": "medium"
+        },
+        {
+            "question": "What is the Hubble Space Telescope?",
+            "expected_answer": "The Hubble Space Telescope is a space telescope launched in 1990 by NASA. It orbits Earth at about 547 km altitude and has provided some of the most detailed visible light images of distant galaxies, nebulae, and stars.",
+            "category": "Science",
+            "difficulty": "easy"
+        },
+        {
+            "question": "What is CRISPR gene editing?",
+            "expected_answer": "CRISPR-Cas9 is a gene editing technology that allows scientists to modify DNA sequences precisely. It uses a guide RNA to direct the Cas9 enzyme to a specific DNA location where it makes cuts, enabling genes to be removed, modified, or inserted.",
+            "category": "Science",
+            "difficulty": "hard"
+        }
+    ]
+}
